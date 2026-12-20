@@ -414,9 +414,9 @@ checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
 
 [[package]]
 name = "dfui"
-version = "0.3.2"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f40add827df69ecd2b0b453749e27b64f014ce61cb56fd6f40a94ac559a2aeb9"
+checksum = "c59e53eca597b44100c76822e8cdd6a370d3e2de9eb1fc9b639fe003bbf605b7"
 dependencies = [
  "arboard",
  "bytemuck",
@@ -437,9 +437,9 @@ dependencies = [
 
 [[package]]
 name = "dfui-map"
-version = "0.3.2"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c1f7a3bbd4bd375d5f2c7eab60bf2ba66bcdb462977332c8a26d61117a44d1a4"
+checksum = "7e31ef79d6bdb290d214e2f19d683552e99247eeac62d094d4ec6a926a96fb2e"
 dependencies = [
  "dfui",
 ]

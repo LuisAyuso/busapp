@@ -7,8 +7,8 @@ edition = "2024"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-dfui = "0.3"
-dfui-map = "0.3"
+dfui = "0.4"
+dfui-map = "0.4"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ureq = "3.5"
