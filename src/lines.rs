@@ -53,13 +53,10 @@ pub fn all(h: Handle<Ui>) -> Element {
             .flat()
             .color(Color::WHITE)
             .justify(JustifyContent::START)
-            .on_click(move |cx| {
-                let l = l.clone();
-                cx.update(h, move |u: &mut Ui| {
-                    u.line = Some(l);
-                    u.dir = 0;
-                })
-            })
+            .on_click(h.with(move |ui| {
+                ui.line = Some(l.clone());
+                ui.dir = 0;
+            }))
             .into()
     });
     scroll(column(rows).gap(2.0)).grow(1.0).into()
@@ -111,7 +108,7 @@ pub fn line(h: Handle<Ui>, stops: &[Stop], line: &str, dir: usize) -> [Element; 
             .into()
     });
     let picker = dropdown(dirs.iter().map(|d| format!("Richtung {}", d.0)), dir)
-        .on_change(move |cx, i| cx.update(h, move |u: &mut Ui| u.dir = i));
+        .on_change(h.set(|ui, v| ui.dir = v));
     [picker.into(), scroll(column(rows)).grow(1.0).into()]
 }
 

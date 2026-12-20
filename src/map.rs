@@ -251,7 +251,7 @@ pub fn page(h: Handle<Ui>, stops: &[Stop], ui: &Ui, ov: Handle<Overlays>) -> Ele
     }
     let find = icon_button(&magnifier())
         .color(INK)
-        .on_click(move |cx| cx.update(h, |u: &mut Ui| u.finding = true));
+        .on_click(h.with(|ui| ui.finding = true));
     head.push(find.into());
     let head = row(head)
         .align(AlignItems::CENTER)
@@ -384,18 +384,15 @@ pub fn find(h: Handle<Ui>, query: &str) -> Element {
                 .flat()
                 .color(Color::WHITE)
                 .justify(dfui::taffy::JustifyContent::START)
-                .on_click(move |cx| {
-                    let name = name.clone();
-                    cx.update(h, move |u: &mut Ui| {
-                        (u.pin, u.focus, u.finding) = (Some((p, Some(name))), Some(p), false)
-                    })
-                })
+                .on_click(h.with(move |ui| {
+                    (ui.pin, ui.focus, ui.finding) = (Some((p, Some(name.clone()))), Some(p), false)
+                }))
                 .into()
         });
     let input = text_input(query)
         .placeholder("Straße und Hausnummer")
         .accent(ACCENT)
-        .on_change(move |cx, v| cx.update(h, move |u: &mut Ui| u.address = v));
+        .on_change(h.set(|ui, v| ui.address = v));
     page_with(
         h,
         text("Adresse suchen")

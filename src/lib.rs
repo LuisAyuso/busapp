@@ -300,9 +300,7 @@ fn screen_in(stops: Rc<Vec<Stop>>, ov: Handle<Overlays>) -> Element {
                         hidden: ui.hidden.clone(),
                         zoom: ui.zoom,
                         center: ui.center,
-                        on_select: Box::new(move |cx, c| {
-                            cx.update(h, move |u: &mut Ui| u.center = c)
-                        }),
+                        on_select: Box::new(h.set(|ui, v| ui.center = v)),
                     };
                     let mut body = vec![line_filters(h, &ui.hidden), view.into()];
                     body.extend(
@@ -390,7 +388,7 @@ fn page_with(
     body: impl IntoIterator<Item = Element>,
 ) -> Element {
     widgets::page(title)
-        .back(move |cx| cx.update(h, back))
+        .back(h.with(back))
         .children(body)
         .into()
 }
@@ -400,12 +398,10 @@ fn plan(h: Handle<Ui>, label: &str, pick: Pick) -> Element {
     button(text(label).color(Color::WHITE))
         .color(ACCENT)
         .grow(1.0)
-        .on_click(move |cx| {
-            cx.update(h, move |u: &mut Ui| {
-                u.picking = Some(pick);
-                u.query.clear();
-            })
-        })
+        .on_click(h.with(move |ui| {
+            ui.picking = Some(pick);
+            ui.query.clear();
+        }))
         .into()
 }
 
@@ -432,17 +428,14 @@ fn search(stops: &[Stop], query: &str, h: Handle<Ui>, pick: fn(&mut Ui, Stop)) -
                 .flat()
                 .color(Color::WHITE)
                 .justify(JustifyContent::START)
-                .on_click(move |cx| {
-                    let stop = stop.clone();
-                    cx.update(h, move |u: &mut Ui| pick(u, stop))
-                })
+                .on_click(h.with(move |ui| pick(ui, stop.clone())))
                 .into()
         });
     [
         text_input(query)
             .placeholder("Haltestelle oder Nummer suchen")
             .accent(ACCENT)
-            .on_change(move |cx, v| cx.update(h, move |u: &mut Ui| u.query = v))
+            .on_change(h.set(|ui, v| ui.query = v))
             .into(),
         scroll(column(hits).gap(2.0)).grow(1.0).into(),
     ]
@@ -453,10 +446,9 @@ fn open_stop(h: Handle<Ui>, stops: &[Stop], c: usize, note: &str, color: Color) 
     let name = &network::network().stops[c].0;
     let stop = stops.iter().find(|s| &s.name == name)?.clone();
     let label = text(format!("{name} – {note} ›")).color(Color::WHITE);
-    let open = button(label).color(color).on_click(move |cx| {
-        let stop = stop.clone();
-        cx.update(h, move |u: &mut Ui| u.stop = Some(stop))
-    });
+    let open = button(label)
+        .color(color)
+        .on_click(h.with(move |ui| ui.stop = Some(stop.clone())));
     Some(open.into())
 }
 
@@ -509,14 +501,11 @@ fn line_filters(h: Handle<Ui>, hidden: &HashSet<String>) -> Element {
             .flat()
             .radius(6.0)
             .padding_xy(8.0, 3.0)
-            .on_click(move |cx| {
-                let l = l.clone();
-                cx.update(h, move |u: &mut Ui| {
-                    if !u.hidden.remove(&l) {
-                        u.hidden.insert(l);
-                    }
-                })
-            })
+            .on_click(h.with(move |ui| {
+                if !ui.hidden.remove(&l) {
+                    ui.hidden.insert(l.clone());
+                }
+            }))
             .into()
     });
     let zoom = |label: &str, by: i32| -> Element {
@@ -525,7 +514,7 @@ fn line_filters(h: Handle<Ui>, hidden: &HashSet<String>) -> Element {
             .color(Color::WHITE)
             .radius(6.0)
             .padding_xy(10.0, 0.0)
-            .on_click(move |cx| cx.update(h, move |u: &mut Ui| u.zoom += by))
+            .on_click(h.with(move |ui| ui.zoom += by))
             .into()
     };
     row(toggles.chain([zoom("−", -1), zoom("+", 1)]))
