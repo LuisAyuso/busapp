@@ -784,12 +784,12 @@ fn message(s: &str) -> Element {
 
 #[cfg(target_os = "android")]
 #[unsafe(no_mangle)]
-fn android_main(app: dfui::AndroidApp) {
+fn android_main(app: dfui_android_glue::AndroidApp) {
     android_logger::init_once(
         android_logger::Config::default().with_max_level(log::LevelFilter::Info),
     );
     let _ = gps::APP.set(app.clone());
-    dfui::run_android(Bus, app);
+    dfui_android_glue::run(Bus, app);
 }
 
 #[cfg(test)]

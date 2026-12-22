@@ -68,8 +68,8 @@ mod android {
     use std::sync::{Once, OnceLock};
     use std::time::Duration;
 
-    use dfui::AndroidApp;
-    use dfui::android::with_activity;
+    use dfui_android_glue::AndroidApp;
+    use dfui_android_glue::with_activity;
     use jni::objects::{JObject, JValue};
     use jni::{Env, errors::Result, jni_sig, jni_str};
 
