@@ -415,9 +415,9 @@ checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
 
 [[package]]
 name = "dfui"
-version = "0.5.0"
+version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d0c7fbc813986cfff724c9644c82782b95294c21296e4badd396cf14b5c6eea7"
+checksum = "3b24fcb301242bf0e2353632ae71ab07048f1e5be2b0ba3ab2796377b8bb5089"
 dependencies = [
  "arboard",
  "bytemuck",
@@ -427,6 +427,7 @@ dependencies = [
  "pollster",
  "read-fonts",
  "taffy",
+ "unicode-bidi",
  "unicode-segmentation",
  "wasm-bindgen",
  "web-sys",
@@ -437,9 +438,9 @@ dependencies = [
 
 [[package]]
 name = "dfui-android-glue"
-version = "0.5.0"
+version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ce932b13206e5026839476f686aac0c26b25c3fbdcca107db5164586e69fd971"
+checksum = "8f89a49529ac3821de04b802230db7fcf7d0bc581f6349720c7e33bd159ca8de"
 dependencies = [
  "dfui",
  "jni",
@@ -449,9 +450,9 @@ dependencies = [
 
 [[package]]
 name = "dfui-map"
-version = "0.5.0"
+version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "30b1b741a2caef605beb8ab91cbd133fae4cae40ac9fd56d3a6d1caf78ee613a"
+checksum = "6afd159c33f060fb3c9aed8a91fbcca33e006001b7d8d70a9371f22a6e343f9e"
 dependencies = [
  "dfui",
 ]
@@ -2142,6 +2143,12 @@ name = "ttf-parser"
 version = "0.25.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d2df906b07856748fa3f6e0ad0cbaa047052d4a7dd609e231c4f72cee8c36f31"
+
+[[package]]
+name = "unicode-bidi"
+version = "0.3.18"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5c1cb5db39152898a79168971543b1cb5020dff7fe43c8dc468b0885f5e29df5"
 
 [[package]]
 name = "unicode-ident"
