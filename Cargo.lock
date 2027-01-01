@@ -415,9 +415,9 @@ checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
 
 [[package]]
 name = "dfui"
-version = "0.6.0"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3b24fcb301242bf0e2353632ae71ab07048f1e5be2b0ba3ab2796377b8bb5089"
+checksum = "da82aedf46be4fb4304ab60c007fa7a17b0d6d736f0f86a78c36cf8eb7e66aad"
 dependencies = [
  "arboard",
  "bytemuck",
@@ -438,9 +438,9 @@ dependencies = [
 
 [[package]]
 name = "dfui-android-glue"
-version = "0.6.0"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f89a49529ac3821de04b802230db7fcf7d0bc581f6349720c7e33bd159ca8de"
+checksum = "b7a8beec102edf445275d3cad9d69a56ed347fad7b120215ffa7b3b7b2d498d3"
 dependencies = [
  "dfui",
  "jni",
@@ -450,9 +450,9 @@ dependencies = [
 
 [[package]]
 name = "dfui-map"
-version = "0.6.0"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6afd159c33f060fb3c9aed8a91fbcca33e006001b7d8d70a9371f22a6e343f9e"
+checksum = "1a96c1f7b5d9db4cf4657d2563bce5eb86c5b098201821b30c6600c112e472d5"
 dependencies = [
  "dfui",
 ]
